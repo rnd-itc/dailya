@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>تحدي يومي للعائلة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--teal:#0F766E;--pink:#9D174D;--blue:#1E3A8A;--yellow:#A16207;--cream:#FFFDF7;--dark:#0F172A;}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{width:100%;min-height:100%;overflow-x:hidden;overflow-y:auto}
+    body{margin:0;font-family:'Cairo',Arial,sans-serif;direction:rtl;background:linear-gradient(180deg,#0F766E 0%, #1E3A8A 48%, #9D174D 100%);color:#fff}
+    .app{max-width:560px;margin:0 auto;min-height:100vh;padding:16px;display:flex;flex-direction:column;gap:16px}
+    .glass{border-radius:28px;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);box-shadow:0 16px 40px rgba(0,0,0,.18);padding:16px}
+    .header-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+    .badge{display:inline-flex;align-items:center;gap:8px;border-radius:999px;background:rgba(255,255,255,.15);padding:6px 12px;font-size:12px;font-weight:700;margin-bottom:8px}
+    h1{margin:0;font-size:2rem;line-height:1.15}.header-text{margin-top:8px;font-size:14px;line-height:1.7;color:rgba(255,255,255,.92)}
+    .hero{border-radius:24px;background:rgba(255,255,255,.15);padding:8px 12px;font-size:2.3rem;box-shadow:0 8px 18px rgba(0,0,0,.14);flex-shrink:0}
+    .main-panel{border-radius:28px;background:var(--cream);color:var(--dark);box-shadow:0 18px 36px rgba(0,0,0,.18);padding:16px}
+    .info-box{margin-bottom:16px;border-radius:24px;border:2px dashed var(--yellow);background:#fffaf0;padding:16px}
+    .info-title{font-weight:700;color:var(--pink)}.info-text{margin-top:8px;font-size:14px;line-height:1.9;color:#334155}
+    .progress-wrap{margin-bottom:16px;border-radius:24px;background:#fff;padding:16px;box-shadow:0 4px 12px rgba(0,0,0,.05)}
+    .progress-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px}
+    .progress-title{font-size:18px;font-weight:700;color:var(--blue)}.progress-num{font-size:14px;font-weight:700;color:#475569}
+    .progress-bar{width:100%;height:14px;border-radius:999px;background:#E5E7EB;overflow:hidden}.progress-fill{height:100%;background:linear-gradient(90deg,var(--pink),var(--teal));border-radius:999px}
+    .challenge-banner{border-radius:28px;padding:20px;color:#fff;box-shadow:0 16px 28px rgba(0,0,0,.16);background:linear-gradient(135deg, var(--teal), var(--blue))}
+    .challenge-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.challenge-small{font-size:14px;color:rgba(255,255,255,.82)}
+    .challenge-title{margin-top:4px;font-size:28px;font-weight:700;line-height:1.25}.tag{border-radius:18px;background:rgba(255,255,255,.15);padding:10px 12px;font-size:14px;font-weight:700;white-space:nowrap}
+    .duration{margin-top:12px;display:inline-flex;align-items:center;gap:8px;border-radius:999px;background:rgba(255,255,255,.15);padding:10px 14px;font-size:14px;font-weight:700}
+    .challenge-mission{margin-top:14px;font-size:14px;line-height:1.9;color:rgba(255,255,255,.95)}
+    .section-card{margin-top:16px;border-radius:24px;background:#fff;padding:16px;box-shadow:0 4px 12px rgba(0,0,0,.05)}
+    .soft-card{margin-top:16px;border-radius:24px;background:#f8fafc;padding:16px}.section-title{margin-bottom:10px;font-size:20px;font-weight:700;color:var(--blue)}
+    .body-text{font-size:14px;line-height:1.9;color:#475569}.list{margin:0;padding-right:20px;color:#475569}.list li{margin-bottom:8px;font-size:14px;line-height:1.8}
+    textarea{width:100%;min-height:130px;border-radius:20px;border:1px solid #cbd5e1;padding:14px;font-size:16px;line-height:1.9;color:#1f2937;outline:none;font-family:inherit;resize:vertical;background:#fff;margin-top:12px}
+    .actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.action-btn{border:none;border-radius:24px;padding:16px;font-size:18px;font-weight:700;color:#fff;cursor:pointer;box-shadow:0 10px 22px rgba(0,0,0,.14);font-family:inherit}
+    .action-btn:active{transform:scale(.98)}.done-box{margin-top:16px;border-radius:24px;background:#f8fafc;padding:16px}.done-title{font-size:20px;font-weight:700;color:var(--pink)}
+    .done-text{margin-top:8px;font-size:14px;line-height:1.9;color:#475569}.note-box{margin-top:12px;border-radius:20px;background:#fff;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.03);font-size:14px;line-height:1.9;color:#475569;white-space:pre-wrap}
+    .footer{border-radius:28px;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);padding:16px;text-align:center;font-size:14px;line-height:1.8;color:rgba(255,255,255,.92)}
+    @media (max-width:480px){.app{padding:12px}h1{font-size:1.8rem}.actions{grid-template-columns:1fr}.challenge-head{flex-direction:column;align-items:flex-start}.challenge-title{font-size:24px}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="glass">
+      <div class="header-top">
+        <div>
+          <div class="badge">✨ تطبيق عائلي في حالات الطوارئ</div>
+          <h1>تحدي يومي للعائلة</h1>
+          <div class="header-text">نشاط قصير واحد في اليوم يعيد قليلاً من التواصل والتنفس والانتماء والشعور بالقدرة في خضم حالة طوارئ مستمرة.</div>
+        </div>
+        <div class="hero">🎯</div>
+      </div>
+    </header>
+    <main class="main-panel" id="mainPanel"></main>
+    <footer class="footer">في أيام الضغط وعدم اليقين، تحدٍ قصير واحد في اليوم يمكن أن يمنح العائلة شعورًا بالإيقاع والعمل معًا والأمل.</footer>
+  </div>
+  <script>
+    const challenges = [
+      {category:"تثبيت",icon:"🪨",duration:"3 دقائق",title:"ثلاثة أشياء تسندنا — صباحًا",mission:"كل واحد يقول ثلاثة أشياء تساعده على تجاوز اليوم: شخص، غرض، فعل أو فكرة. لبداية اليوم.",why:"في حالات الطوارئ يميل الدماغ للتمسك بالتهديد. التحدي يعيد الانتباه للموارد الصغيرة التي تساعد العائلة على الصمود.",steps:["نجلس معًا لدقيقتين بدون شاشات.","كل واحد يقول ثلاثة أشياء تساعده اليوم.","شخص واحد في العائلة يلخص: ما الذي يساعدنا أكثر كعائلة الآن؟"],talk:["ما الذي ساعدك اليوم حتى لو قليلاً؟","أي شيء صغير نريد أن نأخذه أيضًا لغد؟"],id:1},
+      {category:"تثبيت",icon:"🪨",duration:"3 دقائق",title:"ثلاثة أشياء تسندنا — مساءً",mission:"كل واحد يقول ثلاثة أشياء تساعده على تجاوز اليوم: شخص، غرض، فعل أو فكرة. لإغلاق اليوم.",why:"في حالات الطوارئ يميل الدماغ للتمسك بالتهديد. التحدي يعيد الانتباه للموارد الصغيرة التي تساعد العائلة على الصمود.",steps:["نجلس معًا لدقيقتين بدون شاشات.","كل واحد يقول ثلاثة أشياء تساعده اليوم.","شخص واحد في العائلة يلخص: ما الذي يساعدنا أكثر كعائلة الآن؟"],talk:["ما الذي ساعدك اليوم حتى لو قليلاً؟","أي شيء صغير نريد أن نأخذه أيضًا لغد؟"],id:2},
+      {category:"تنظيم",icon:"🌬️",duration:"دقيقتان",title:"تحدي التنفس العائلي — صباحًا",mission:"الجميع يتنفسون معًا 4 أنفاس بطيئة مع حركة بسيطة لليدين. لبداية اليوم.",why:"عندما يكون الجميع متوترين، التنفس المشترك يمكن أن يبطئ إيقاع البيت بدون حاجة لكثير من الكلام.",steps:["نرفع اليدين ببطء مع الشهيق.","ننزل اليدين ببطء مع الزفير.","نفعل ذلك معًا 4 مرات."],talk:["كيف يشعر الجسم الآن مقارنة بقبل دقيقة؟","من يريد أن يقود الجولة التالية؟"],id:3},
+      {category:"تنظيم",icon:"🌬️",duration:"دقيقتان",title:"تحدي التنفس العائلي — مساءً",mission:"الجميع يتنفسون معًا 4 أنفاس بطيئة مع حركة بسيطة لليدين. لإغلاق اليوم.",why:"عندما يكون الجميع متوترين، التنفس المشترك يمكن أن يبطئ إيقاع البيت بدون حاجة لكثير من الكلام.",steps:["نرفع اليدين ببطء مع الشهيق.","ننزل اليدين ببطء مع الزفير.","نفعل ذلك معًا 4 مرات."],talk:["كيف يشعر الجسم الآن مقارنة بقبل دقيقة؟","من يريد أن يقود الجولة التالية؟"],id:4},
+      {category:"لغة معززة",icon:"💬",duration:"4 دقائق",title:"جملة شجاعة واحدة — صباحًا",mission:"كل واحد يكمل الجملة: اليوم كنت شجاعًا/ة عندما... لبداية اليوم.",why:"التحدي يساعد الأطفال والكبار على التعرف على قواهم حتى في الأيام الصعبة، وليس فقط النجاحات الكبيرة.",steps:["كل واحد يكمل الجملة بصوت عالٍ.","يمكن أيضًا أن نقول بالنيابة عن أخ صغير إذا كان صعبًا عليه.","ننهي بجملة عائلية: نحن لسنا وحدنا في هذا."],talk:["أي نوع شجاعة كانت لديك اليوم؟","ما الذي نريد أن نتذكره عن أنفسنا من هذا اليوم؟"],id:5},
+      {category:"لغة معززة",icon:"💬",duration:"4 دقائق",title:"جملة شجاعة واحدة — مساءً",mission:"كل واحد يكمل الجملة: اليوم كنت شجاعًا/ة عندما... لإغلاق اليوم.",why:"التحدي يساعد الأطفال والكبار على التعرف على قواهم حتى في الأيام الصعبة، وليس فقط النجاحات الكبيرة.",steps:["كل واحد يكمل الجملة بصوت عالٍ.","يمكن أيضًا أن نقول بالنيابة عن أخ صغير إذا كان صعبًا عليه.","ننهي بجملة عائلية: نحن لسنا وحدنا في هذا."],talk:["أي نوع شجاعة كانت لديك اليوم؟","ما الذي نريد أن نتذكره عن أنفسنا من هذا اليوم؟"],id:6},
+      {category:"انتماء",icon:"🤝",duration:"5 دقائق",title:"عملية مساعدة صغيرة — صباحًا",mission:"كل واحد يختار فعلاً صغيرًا يساعد شخصًا آخر في البيت اليوم. لبداية اليوم.",why:"في حالات الطوارئ الشعور بالقدرة والانتماء مهمان جدًا. مساعدة صغيرة تعيد الشعور بالتأثير والمعنى.",steps:["كل واحد يختار مهمة صغيرة في البيت.","ننفذ المهمة فعليًا.","نقول شكرًا في نهاية الجولة."],talk:["ما الذي سيساعدك اليوم من العائلة؟","أي مساعدة صغيرة كانت الأكثر أهمية؟"],id:7},
+      {category:"انتماء",icon:"🤝",duration:"5 دقائق",title:"عملية مساعدة صغيرة — مساءً",mission:"كل واحد يختار فعلاً صغيرًا يساعد شخصًا آخر في البيت اليوم. لإغلاق اليوم.",why:"في حالات الطوارئ الشعور بالقدرة والانتماء مهمان جدًا. مساعدة صغيرة تعيد الشعور بالتأثير والمعنى.",steps:["كل واحد يختار مهمة صغيرة في البيت.","ننفذ المهمة فعليًا.","نقول شكرًا في نهاية الجولة."],talk:["ما الذي سيساعدك اليوم من العائلة؟","أي مساعدة صغيرة كانت الأكثر أهمية؟"],id:8},
+      {category:"أمان",icon:"🏠",duration:"6 دقائق",title:"ركن البيت الآمن — صباحًا",mission:"نبني معًا ركنًا صغيرًا في البيت يشعر بأنه أكثر راحة وهدوءًا وانتماءً. لبداية اليوم.",why:"حتى تغيير صغير في المكان يمكن أن يساعد العائلة على الشعور بمزيد من السيطرة والنظام والأمان في خضم عدم اليقين.",steps:["نختار ركنًا واحدًا في البيت.","نضيف له شيئًا مريحًا.","نعطي الركن اسمًا عائليًا."],talk:["كيف سنسمي ركننا؟","ما الذي سيجعله يشعر بأمان وراحة أكثر؟"],id:9},
+      {category:"أمان",icon:"🏠",duration:"6 دقائق",title:"ركن البيت الآمن — مساءً",mission:"نبني معًا ركنًا صغيرًا في البيت يشعر بأنه أكثر راحة وهدوءًا وانتماءً. لإغلاق اليوم.",why:"حتى تغيير صغير في المكان يمكن أن يساعد العائلة على الشعور بمزيد من السيطرة والنظام والأمان في خضم عدم اليقين.",steps:["نختار ركنًا واحدًا في البيت.","نضيف له شيئًا مريحًا.","نعطي الركن اسمًا عائليًا."],talk:["كيف سنسمي ركننا؟","ما الذي سيجعله يشعر بأمان وراحة أكثر؟"],id:10},
+      {category:"تركيز إيجابي",icon:"✨",duration:"4 دقائق",title:"خمسة أشياء جيدة حدثت اليوم — صباحًا",mission:"نجد معًا خمسة أشياء جيدة، مهما كانت صغيرة، حدثت اليوم. لبداية اليوم.",why:"الهدف ليس تجاهل الصعوبة، بل توسيع الصورة حتى لا يحتل القلق وحده كل المساحة.",steps:["كل واحد يساهم بشيء جيد واحد.","إذا نقصت أشياء، نضيف حتى أشياء صغيرة جدًا.","نختار شيئًا نريد تكراره غدًا."],talk:["أي لحظة صغيرة كانت رغم كل شيء جيدة اليوم؟","ما الذي نريد استعادته أيضًا غدًا؟"],id:11},
+      {category:"تركيز إيجابي",icon:"✨",duration:"4 دقائق",title:"خمسة أشياء جيدة حدثت اليوم — مساءً",mission:"نجد معًا خمسة أشياء جيدة، مهما كانت صغيرة، حدثت اليوم. لإغلاق اليوم.",why:"الهدف ليس تجاهل الصعوبة، بل توسيع الصورة حتى لا يحتل القلق وحده كل المساحة.",steps:["كل واحد يساهم بشيء جيد واحد.","إذا نقصت أشياء، نضيف حتى أشياء صغيرة جدًا.","نختار شيئًا نريد تكراره غدًا."],talk:["أي لحظة صغيرة كانت رغم كل شيء جيدة اليوم؟","ما الذي نريد استعادته أيضًا غدًا؟"],id:12},
+      {category:"ذكرى طيبة",icon:"📷",duration:"5 دقائق",title:"لحظة عائلية تستحق الحفظ — صباحًا",mission:"كل واحد يشارك لحظة عائلية جيدة من الماضي تقويه الآن. لبداية اليوم.",why:"الذكريات الجيدة تعطي شعورًا بالاستمرارية والهوية والأمل حتى عندما يكون الوضع صعبًا الآن.",steps:["كل واحد يختار ذكرى واحدة.","يصفها بجملة أو جملتين.","ننهي بما يمكن أخذه من هذه الذكرى لليوم."],talk:["ما في هذه الذكرى يعطيني قوة؟","ما الذي نريد الحفاظ عليه كعائلة؟"],id:13},
+      {category:"ذكرى طيبة",icon:"📷",duration:"5 دقائق",title:"لحظة عائلية تستحق الحفظ — مساءً",mission:"كل واحد يشارك لحظة عائلية جيدة من الماضي تقويه الآن. لإغلاق اليوم.",why:"الذكريات الجيدة تعطي شعورًا بالاستمرارية والهوية والأمل حتى عندما يكون الوضع صعبًا الآن.",steps:["كل واحد يختار ذكرى واحدة.","يصفها بجملة أو جملتين.","ننهي بما يمكن أخذه من هذه الذكرى لليوم."],talk:["ما في هذه الذكرى يعطيني قوة؟","ما الذي نريد الحفاظ عليه كعائلة؟"],id:14},
+      {category:"حركة",icon:"🕺",duration:"3 دقائق",title:"دقيقة هزّ عائلية — صباحًا",mission:"كل أفراد العائلة يهزّون اليدين والأرجل والأكتاف معًا لمدة دقيقة ثم يتوقفون ويستمعون للجسم. لبداية اليوم.",why:"حركة قصيرة يمكن أن تفرّغ توترًا جسديًا وتعيد قليلاً من الحيوية والخفة.",steps:["نقف في دائرة.","نهزّ الأطراف لمدة دقيقة.","نتوقف ونتنفس ثلاث أنفاس."],talk:["أين يشعر الجسم بمزيد من الراحة؟","من يريد اختراع حركة للمرة القادمة؟"],id:15},
+      {category:"حركة",icon:"🕺",duration:"3 دقائق",title:"دقيقة هزّ عائلية — مساءً",mission:"كل أفراد العائلة يهزّون اليدين والأرجل والأكتاف معًا لمدة دقيقة ثم يتوقفون ويستمعون للجسم. لإغلاق اليوم.",why:"حركة قصيرة يمكن أن تفرّغ توترًا جسديًا وتعيد قليلاً من الحيوية والخفة.",steps:["نقف في دائرة.","نهزّ الأطراف لمدة دقيقة.","نتوقف ونتنفس ثلاث أنفاس."],talk:["أين يشعر الجسم بمزيد من الراحة؟","من يريد اختراع حركة للمرة القادمة؟"],id:16},
+      {category:"تواصل",icon:"🫶",duration:"4 دقائق",title:"مجاملة واحدة لكل واحد — صباحًا",mission:"كل واحد يقول لشخص آخر في البيت شيئًا يقدّره فيه اليوم. لبداية اليوم.",why:"في فترات الضغط سهل أن نرى فقط الحِمل. كلمة تقدير تعزز الرابطة والانتماء.",steps:["نختار فردًا واحدًا من العائلة.","نقول له مجاملة دقيقة.","ننهي بجولة قصيرة من الشكر."],talk:["ما الذي كان لطيفًا سماعه؟","أي كلمة نريد أخذها لبقية اليوم؟"],id:17},
+      {category:"تواصل",icon:"🫶",duration:"4 دقائق",title:"مجاملة واحدة لكل واحد — مساءً",mission:"كل واحد يقول لشخص آخر في البيت شيئًا يقدّره فيه اليوم. لإغلاق اليوم.",why:"في فترات الضغط سهل أن نرى فقط الحِمل. كلمة تقدير تعزز الرابطة والانتماء.",steps:["نختار فردًا واحدًا من العائلة.","نقول له مجاملة دقيقة.","ننهي بجولة قصيرة من الشكر."],talk:["ما الذي كان لطيفًا سماعه؟","أي كلمة نريد أخذها لبقية اليوم؟"],id:18},
+      {category:"روتين",icon:"📋",duration:"5 دقائق",title:"خطة صغيرة لبقية اليوم — صباحًا",mission:"نبني معًا خطة صغيرة بثلاث خطوات فقط لبقية اليوم. لبداية اليوم.",why:"عندما يكون هناك إغراق، خطة صغيرة تعيد الشعور بالنظام والسيطرة.",steps:["نكتب ثلاث خطوات فقط.","نبدأ بالخطوة الأبسط.","نحتفل بإتمام خطوة واحدة على الأقل."],talk:["ما الخطوة الأكثر ممكنة الآن؟","ما الذي سيساعدنا على تجاوز المرحلة التالية؟"],id:19},
+      {category:"روتين",icon:"📋",duration:"5 دقائق",title:"خطة صغيرة لبقية اليوم — مساءً",mission:"نبني معًا خطة صغيرة بثلاث خطوات فقط لبقية اليوم. لإغلاق اليوم.",why:"عندما يكون هناك إغراق، خطة صغيرة تعيد الشعور بالنظام والسيطرة.",steps:["نكتب ثلاث خطوات فقط.","نبدأ بالخطوة الأبسط.","نحتفل بإتمام خطوة واحدة على الأقل."],talk:["ما الخطوة الأكثر ممكنة الآن؟","ما الذي سيساعدنا على تجاوز المرحلة التالية؟"],id:20}
+    ];
+    let index=0;let done=false;let familyNote="";let completed=[];
+    const mainPanel=document.getElementById("mainPanel");
+    function currentChallenge(){return challenges[index]}
+    function isCurrentCompleted(){return completed.includes(currentChallenge().id)}
+    function progressPercent(){return Math.round((completed.length/challenges.length)*100)}
+    function randomChallenge(){index=Math.floor(Math.random()*challenges.length);done=false;familyNote="";render()}
+    function nextChallenge(){index=(index+1)%challenges.length;done=false;familyNote="";render()}
+    function finishChallenge(){const noteEl=document.getElementById("familyNote");if(noteEl)familyNote=noteEl.value;const id=currentChallenge().id;if(!completed.includes(id)){completed.push(id)}done=true;render()}
+    function resetChallenge(){done=false;familyNote="";render()}
+    function resetProgress(){completed=[];done=false;familyNote="";render()}
+    function render(){
+      const challenge=currentChallenge();
+      mainPanel.innerHTML=`
+        <div class="info-box"><div class="info-title">كيف نستخدم هذا؟</div><div class="info-text">نختار تحديًا واحدًا في اليوم. لا نحتاج تنفيذًا مثاليًا. يكفي أن نحاول 2-6 دقائق معًا، حتى لو شارك بعض أفراد البيت قليلاً فقط.</div></div>
+        <div class="progress-wrap"><div class="progress-top"><div class="progress-title">متابعة عائلية</div><div class="progress-num">${completed.length} من ${challenges.length} تحديات مكتملة</div></div><div class="progress-bar"><div class="progress-fill" style="width:${progressPercent()}%"></div></div></div>
+        <div class="challenge-banner"><div class="challenge-head"><div><div class="challenge-small">تحدي اليوم · #${challenge.id}</div><div class="challenge-title">${challenge.icon} ${challenge.title}</div></div><div class="tag">${challenge.category}</div></div><div class="duration">⏱️ ${challenge.duration}</div><div class="challenge-mission">${challenge.mission}</div></div>
+        <div class="section-card"><div class="section-title">🏠 لماذا هذا التحدي جيد لنا اليوم؟</div><div class="body-text">${challenge.why}</div></div>
+        <div class="section-card"><div class="section-title">كيف ننفذه؟</div><ul class="list">${challenge.steps.map(step=>`<li>• ${step}</li>`).join("")}</ul></div>
+        <div class="soft-card"><div class="section-title" style="color:var(--teal)">💛 أسئلة يمكن أن تساعد في الحوار</div><ul class="list">${challenge.talk.map(line=>`<li>• ${line}</li>`).join("")}</ul></div>
+        <div class="section-card"><div class="section-title">⭐ ما الذي نريد تذكّره من هذا التحدي؟</div><textarea id="familyNote" placeholder="يمكن كتابة جملة صغيرة هنا، شيء قاله طفل، أو فكرة نريد أخذها أيضًا لغد...">${familyNote}</textarea></div>
+        ${!done?`<div class="actions"><button class="action-btn" style="background:var(--pink)" onclick="finishChallenge()">${isCurrentCompleted()?"✅ مكتمل بالفعل":"✅ أنهينا"}</button><button class="action-btn" style="background:var(--teal)" onclick="randomChallenge()">✨ تحدٍ آخر</button></div>`:`<div class="done-box"><div class="done-title">أحسنتم</div><div class="done-text">حتى بضع دقائق من نشاط مشترك يمكن أن تغير الأجواء في البيت. لا نحتاج كثيرًا — فقط لحظة واحدة من العمل معًا.</div><div class="done-text" style="font-weight:700;margin-top:10px">أكملتم حتى الآن ${completed.length} تحديات من ${challenges.length}.</div>${familyNote?`<div class="note-box">${familyNote}</div>`:""}</div>`}
+        <div class="actions"><button class="action-btn" style="background:var(--blue)" onclick="nextChallenge()">التحدي التالي</button><button class="action-btn" style="background:var(--teal)" onclick="resetChallenge()">↺ إعادة تعيين الصفحة</button></div>
+        <div class="actions"><button class="action-btn" style="background:#7C3AED" onclick="randomChallenge()">🎲 تحدٍ عشوائي</button><button class="action-btn" style="background:#334155" onclick="resetProgress()">🗑️ إعادة تعيين المتابعة</button></div>`;
+    }
+    window.randomChallenge=randomChallenge;window.nextChallenge=nextChallenge;window.finishChallenge=finishChallenge;window.resetChallenge=resetChallenge;window.resetProgress=resetProgress;
+    render();
+  </script>
+</body>
+</html>
